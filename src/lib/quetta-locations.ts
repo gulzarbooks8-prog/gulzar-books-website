@@ -1,0 +1,178 @@
+export interface QuettaLocality {
+  name: string;
+  postalCode: string;
+  zone: string;
+}
+
+export const LOCKED_COUNTRY_CODE = "PK";
+export const LOCKED_COUNTRY_NAME = "Pakistan";
+export const LOCKED_PROVINCE = "Balochistan";
+export const LOCKED_CITY = "Quetta";
+
+export const LIBRARY_PICKUP_INFO = {
+  name: "Shahid Muntazari Library (Gulzar Books Desk)",
+  address: "5XJ9+W2H, Shaheed Yousofi Rd, Hazara Town, Quetta, 87340, Pakistan",
+  hours: "8:30 AM – 6:00 PM",
+  mapUrl:
+    "https://www.google.com/maps/place/30%C2%B010'55.9%22N+66%C2%B058'03.3%22E/@30.182199,66.9650151,17z/data=!3m1!4b1!4m4!3m3!8m2!3d30.182199!4d66.96759?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+};
+
+export const QUETTA_LOCALITIES: QuettaLocality[] = [
+  // Central City, Bazaars & GPO (87300)
+  { name: "Quetta GPO / City Center", postalCode: "87300", zone: "Central GPO" },
+  { name: "Jinnah Road", postalCode: "87300", zone: "Central GPO" },
+  { name: "Mezan Chowk", postalCode: "87300", zone: "Central GPO" },
+  { name: "Liaquat Bazaar", postalCode: "87300", zone: "Central GPO" },
+  { name: "Kandahari Bazaar", postalCode: "87300", zone: "Central GPO" },
+  { name: "Shahrah-e-Iqbal (Qandahari)", postalCode: "87300", zone: "Central GPO" },
+  { name: "Suraj Ganj Bazaar", postalCode: "87300", zone: "Central GPO" },
+  { name: "Fatima Jinnah Road", postalCode: "87300", zone: "Central GPO" },
+  { name: "Prince Road", postalCode: "87300", zone: "Central GPO" },
+  { name: "Archer Road", postalCode: "87300", zone: "Central GPO" },
+  { name: "Zarghoon Road", postalCode: "87300", zone: "Central GPO" },
+  { name: "Toghi Road", postalCode: "87300", zone: "Central GPO" },
+  { name: "Circular Road", postalCode: "87300", zone: "Central GPO" },
+  { name: "Kasi Road / Kasi Street", postalCode: "87300", zone: "Central GPO" },
+  { name: "Patel Road / Patel Bagh", postalCode: "87300", zone: "Central GPO" },
+  { name: "Masjid Road", postalCode: "87300", zone: "Central GPO" },
+  { name: "McConghey Road", postalCode: "87300", zone: "Central GPO" },
+  { name: "Munsafi Road", postalCode: "87300", zone: "Central GPO" },
+  { name: "Mission Road", postalCode: "87300", zone: "Central GPO" },
+  { name: "Art School Road", postalCode: "87300", zone: "Central GPO" },
+  { name: "Khojak Road", postalCode: "87300", zone: "Central GPO" },
+  { name: "Anscomb Road", postalCode: "87300", zone: "Central GPO" },
+  { name: "Hali Road", postalCode: "87300", zone: "Central GPO" },
+  { name: "Gulistan Road", postalCode: "87300", zone: "Central GPO" },
+  { name: "Chaman Phatak", postalCode: "87300", zone: "Central GPO" },
+  { name: "Bacha Khan Chowk", postalCode: "87300", zone: "Central GPO" },
+  { name: "Science College Chowk", postalCode: "87300", zone: "Central GPO" },
+  { name: "Civil Hospital / Sandeman Hospital", postalCode: "87300", zone: "Central GPO" },
+  { name: "Cloth Market / Abdul Sattar Road", postalCode: "87300", zone: "Central GPO" },
+  { name: "Alamo Chowk", postalCode: "87300", zone: "Central GPO" },
+  { name: "Sadiq Shaheed Park / Chowk", postalCode: "87300", zone: "Central GPO" },
+  { name: "Quarry Road", postalCode: "87300", zone: "Central GPO" },
+  { name: "Stewart Road", postalCode: "87300", zone: "Central GPO" },
+  { name: "Yate Road", postalCode: "87300", zone: "Central GPO" },
+
+  // Residential & Housing Schemes
+  { name: "Model Town", postalCode: "87300", zone: "Residential" },
+  { name: "Jinnah Town", postalCode: "87300", zone: "Residential" },
+  { name: "Shahbaz Town Phase 1", postalCode: "87500", zone: "Residential" },
+  { name: "Shahbaz Town Phase 2", postalCode: "87500", zone: "Residential" },
+  { name: "Shahbaz Town Phase 3", postalCode: "87500", zone: "Residential" },
+  { name: "Shahbaz Town Phase 4", postalCode: "87500", zone: "Residential" },
+  { name: "Chiltan Housing Scheme", postalCode: "87550", zone: "Residential" },
+  { name: "Samungli Housing Scheme", postalCode: "87600", zone: "Residential" },
+  { name: "DHA Quetta", postalCode: "87100", zone: "Residential" },
+  { name: "Zarghoon Housing Scheme", postalCode: "87300", zone: "Residential" },
+  { name: "Gawalmandi", postalCode: "87300", zone: "Residential" },
+  { name: "Railway Colony", postalCode: "87300", zone: "Residential" },
+  { name: "GOR Colony (Government Officers Residence)", postalCode: "87300", zone: "Residential" },
+  { name: "Nishtar Colony", postalCode: "87300", zone: "Residential" },
+  { name: "Sadiq Shaheed Town", postalCode: "87300", zone: "Residential" },
+  { name: "Al-Gilani Road / Town", postalCode: "87500", zone: "Residential" },
+  { name: "Defence Housing / Officers Colony", postalCode: "87341", zone: "Cantt" },
+  { name: "WAPDA Colony", postalCode: "87300", zone: "Residential" },
+  { name: "PTCL Colony", postalCode: "87300", zone: "Residential" },
+
+  // Satellite Town (87500)
+  { name: "Satellite Town Block 1", postalCode: "87500", zone: "Satellite Town" },
+  { name: "Satellite Town Block 2", postalCode: "87500", zone: "Satellite Town" },
+  { name: "Satellite Town Block 3", postalCode: "87500", zone: "Satellite Town" },
+  { name: "Satellite Town Block 4", postalCode: "87500", zone: "Satellite Town" },
+  { name: "Satellite Town Block 5", postalCode: "87500", zone: "Satellite Town" },
+  { name: "Satellite Town Main Bazaar", postalCode: "87500", zone: "Satellite Town" },
+  { name: "New Al-Gilani Road (Satellite Town)", postalCode: "87500", zone: "Satellite Town" },
+
+  // Sariab, University & South (87550 / 87659 / 87900)
+  { name: "Sariab Road", postalCode: "87550", zone: "Sariab Road" },
+  { name: "University of Balochistan (Sariab Road)", postalCode: "87659", zone: "University PO" },
+  { name: "Sariab Mills / Industrial Estate", postalCode: "87550", zone: "Sariab Road" },
+  { name: "Sariab Phatak", postalCode: "87550", zone: "Sariab Road" },
+  { name: "Sariab Custom", postalCode: "87900", zone: "Sariab" },
+  { name: "Killi Qambrani", postalCode: "87900", zone: "Sariab" },
+  { name: "Killi Mengal", postalCode: "87900", zone: "Sariab" },
+  { name: "Killi Shahozai", postalCode: "87900", zone: "Sariab" },
+  { name: "Faizabad (Sariab)", postalCode: "87900", zone: "Sariab" },
+  { name: "Mian Ghundi", postalCode: "87900", zone: "Sariab" },
+  { name: "Arbab Karam Khan Road", postalCode: "87550", zone: "South" },
+  { name: "Joint Road", postalCode: "87300", zone: "South" },
+  { name: "Sirki Road", postalCode: "87550", zone: "South" },
+  { name: "Double Road", postalCode: "87550", zone: "South" },
+  { name: "Killi Geo", postalCode: "87550", zone: "South" },
+  { name: "Hudda", postalCode: "87300", zone: "South" },
+  { name: "Killi Bangulzai", postalCode: "87900", zone: "South" },
+  { name: "Raisani Road", postalCode: "87550", zone: "South" },
+
+  // West: Hazara Town, Brewery, Sabzal, Spinny (87340 / 87300)
+  { name: "Hazara Town (Main)", postalCode: "87340", zone: "Hazara Town" },
+  { name: "Shaheed Yousofi Rd (Hazara Town)", postalCode: "87340", zone: "Hazara Town" },
+  { name: "Khaliq Shaheed Rd (Hazara Town)", postalCode: "87340", zone: "Hazara Town" },
+  { name: "Aliabad (Hazara Town)", postalCode: "87340", zone: "Hazara Town" },
+  { name: "Ali Town", postalCode: "87340", zone: "Hazara Town" },
+  { name: "Karachiabad (Hazara Town)", postalCode: "87340", zone: "Hazara Town" },
+  { name: "Qayyumabad (Hazara Town)", postalCode: "87340", zone: "Hazara Town" },
+  { name: "Mumtazabad (Hazara Town)", postalCode: "87340", zone: "Hazara Town" },
+  { name: "Brewery Road", postalCode: "87340", zone: "West" },
+  { name: "Bolan Medical College (BMC)", postalCode: "87340", zone: "West" },
+  { name: "Sardar Bahadur Khan Women's University (SBKWU)", postalCode: "87340", zone: "West" },
+  { name: "Sabzal Road", postalCode: "87300", zone: "West" },
+  { name: "Spinny Road", postalCode: "87300", zone: "West" },
+  { name: "Wahdat Colony", postalCode: "87340", zone: "West" },
+  { name: "Kirani Road / Kirani", postalCode: "87340", zone: "West" },
+  { name: "Killi Kirani", postalCode: "87340", zone: "West" },
+  { name: "Killi Ibrahimzai", postalCode: "87340", zone: "West" },
+  { name: "Killi Kharotabad", postalCode: "87300", zone: "West" },
+  { name: "Kharotabad North / South", postalCode: "87300", zone: "West" },
+  { name: "Jan Muhammad Road", postalCode: "87300", zone: "West" },
+
+  // East: Alamdar, Mariabad, Nawa Killi, Hanna, Pashtunabad
+  { name: "Alamdar Road", postalCode: "87300", zone: "East" },
+  { name: "Mariabad", postalCode: "87300", zone: "East" },
+  { name: "Mehrabad (Mariabad)", postalCode: "87300", zone: "East" },
+  { name: "Nawa Killi", postalCode: "87300", zone: "East" },
+  { name: "Hanna Road", postalCode: "87300", zone: "East" },
+  { name: "Hanna Urak", postalCode: "87300", zone: "East" },
+  { name: "Pashtunabad", postalCode: "87300", zone: "East" },
+  { name: "Killi Tirkha", postalCode: "87300", zone: "East" },
+  { name: "Nechari Road", postalCode: "87300", zone: "East" },
+  { name: "Ziarat Cross / Spin Karez Road", postalCode: "87300", zone: "East" },
+
+  // Cantonment, Staff College, Infantry School (87341 / 87800 / 87750)
+  { name: "Quetta Cantt", postalCode: "87341", zone: "Cantonment" },
+  { name: "Askari Park / Askari Colony (Cantt)", postalCode: "87341", zone: "Cantonment" },
+  { name: "CMH Quetta (Combined Military Hospital)", postalCode: "87341", zone: "Cantonment" },
+  { name: "Cantt Bazaar / Madrassa Road", postalCode: "87341", zone: "Cantonment" },
+  { name: "Pishin Stop", postalCode: "87341", zone: "Cantonment" },
+  { name: "Firdousi Road (Cantt)", postalCode: "87341", zone: "Cantonment" },
+  { name: "Lytton Road (Cantt)", postalCode: "87341", zone: "Cantonment" },
+  { name: "Chiltan Road (Cantt)", postalCode: "87341", zone: "Cantonment" },
+  { name: "Command & Staff College", postalCode: "87800", zone: "Staff College" },
+  { name: "Infantry School Quetta", postalCode: "87750", zone: "Infantry School" },
+
+  // North, Samungli, Airport, Baleli, Kuchlak (87600 / 87650 / 87100 / 87000)
+  { name: "Samungli Road", postalCode: "87600", zone: "Samungli" },
+  { name: "Airport Road", postalCode: "87650", zone: "Quetta Airport" },
+  { name: "Quetta International Airport", postalCode: "87650", zone: "Quetta Airport" },
+  { name: "Baleli", postalCode: "87100", zone: "Baleli" },
+  { name: "Sheikh Manda", postalCode: "87100", zone: "North" },
+  { name: "BUITEMS Takatu Campus", postalCode: "87100", zone: "North" },
+  { name: "BUITEMS City Campus (Jinnah Town)", postalCode: "87300", zone: "Residential" },
+  { name: "Kuchlak", postalCode: "87000", zone: "Kuchlak" },
+  { name: "Aghbarg", postalCode: "87600", zone: "North" },
+
+  // Colonies & Bypasses
+  { name: "Killi Ismail", postalCode: "87300", zone: "Colonies" },
+  { name: "Killi Shaboo", postalCode: "87300", zone: "Colonies" },
+  { name: "Killi Almas", postalCode: "87300", zone: "Colonies" },
+  { name: "Killi Barat", postalCode: "87300", zone: "Colonies" },
+  { name: "Killi Kotwal", postalCode: "87300", zone: "Colonies" },
+  { name: "Killi Habibullah", postalCode: "87300", zone: "Colonies" },
+  { name: "Killi Gul Muhammad", postalCode: "87300", zone: "Colonies" },
+  { name: "Killi Chiltan", postalCode: "87550", zone: "Colonies" },
+  { name: "Gulistan Town", postalCode: "87300", zone: "Colonies" },
+  { name: "Shalkot", postalCode: "87550", zone: "Bypass" },
+  { name: "Eastern Bypass", postalCode: "87300", zone: "Bypass" },
+  { name: "Western Bypass", postalCode: "87340", zone: "Bypass" },
+  { name: "Lakpass", postalCode: "87900", zone: "Bypass" },
+];
