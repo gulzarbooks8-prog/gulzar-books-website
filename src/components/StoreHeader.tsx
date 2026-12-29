@@ -114,12 +114,12 @@ export function StoreHeader() {
           </Link>
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        <div className="flex items-center gap-1.5 sm:gap-2.5">
           <Link
             id="gulzar-header-wishlist"
             href="/account/wishlist"
             aria-label="Wishlist"
-            className={`relative clay-pill p-2.5 text-[#D91B5C] hover:bg-rose-50 hidden sm:inline-flex transition-all duration-500 ease-out origin-center ${
+            className={`relative clay-pill p-2 sm:p-2.5 text-[#D91B5C] hover:bg-rose-50 inline-flex transition-all duration-500 ease-out origin-center ${
               swallowWish
                 ? "scale-150 ring-4 ring-rose-300/75 bg-rose-100 shadow-2xl"
                 : "scale-100"
@@ -143,7 +143,7 @@ export function StoreHeader() {
             id="gulzar-header-cart"
             href="/cart"
             aria-label="Shopping Cart"
-            className={`relative clay-pill inline-flex items-center gap-1.5 px-4 py-2 text-[#0A66A6] hover:bg-sky-50 text-sm font-semibold transition-all duration-500 ease-out origin-center ${
+            className={`relative clay-pill inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 text-[#0A66A6] hover:bg-sky-50 text-sm font-semibold transition-all duration-500 ease-out origin-center ${
               swallowCart
                 ? "scale-135 px-6 py-2.5 ring-4 ring-[#0095D9]/55 bg-sky-100 shadow-2xl"
                 : "scale-100"
@@ -152,7 +152,7 @@ export function StoreHeader() {
             <ShoppingBag className="w-4 h-4" />
             <span className="hidden sm:inline">Cart</span>
             {cartCount > 0 && (
-              <span className="ml-0.5 min-w-[20px] h-5 px-1.5 rounded-full bg-[#0A66A6] text-white text-[11px] font-bold flex items-center justify-center">
+              <span className="ml-0.5 min-w-[18px] sm:min-w-[20px] h-[18px] sm:h-5 px-1 sm:px-1.5 rounded-full bg-[#0A66A6] text-white text-[10px] sm:text-[11px] font-bold flex items-center justify-center">
                 {cartCount}
               </span>
             )}
@@ -189,6 +189,11 @@ export function StoreHeader() {
             </Link>
           )}
         </div>
+      </div>
+
+      {/* Mobile Search Bar */}
+      <div className="md:hidden px-4 pb-3 pt-0.5">
+        <LiveSearchBar className="w-full" />
       </div>
     </header>
   );
