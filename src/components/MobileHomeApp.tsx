@@ -1,11 +1,11 @@
 import Link from "next/link";
 import {
-  BookOpen,
+  BookMarked,
+  BookOpenText,
   Calendar,
-  CreditCard,
-  Library,
+  IdCard,
+  LibraryBig,
   Newspaper,
-  Sparkles,
   Tag,
 } from "lucide-react";
 import type { BookCardData } from "@/components/BookCard";
@@ -167,45 +167,45 @@ export function MobileHomeApp({
 
         <LiveSearchBar />
 
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-4 gap-2.5 pt-0.5">
           <Link
             href="/books"
-            className="flex flex-col items-center gap-1 rounded-xl bg-sky-50/80 py-2 px-1 border border-sky-100 active:scale-95 transition"
+            className="group flex flex-col items-center gap-1.5 rounded-2xl bg-gradient-to-b from-sky-50/90 to-white py-2.5 px-1 border border-sky-100/90 shadow-[0_6px_16px_rgba(10,102,166,0.08)] ring-1 ring-inset ring-white active:scale-95 transition"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#0095D9] to-[#0A66A6] text-white shadow-xs">
-              <BookOpen className="w-4 h-4" />
+            <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#00AEEF] via-[#0095D9] to-[#0A66A6] text-white shadow-[0_6px_14px_rgba(10,102,166,0.32)] ring-1 ring-inset ring-white/30">
+              <BookMarked className="w-5 h-5" strokeWidth={2.1} />
             </span>
-            <span className="text-[10px] font-bold text-[#141414]">Catalog</span>
+            <span className="text-[11px] font-bold tracking-tight text-[#141414]">Catalog</span>
           </Link>
 
           <Link
             href="/account/library"
-            className="flex flex-col items-center gap-1 rounded-xl bg-rose-50/80 py-2 px-1 border border-rose-100 active:scale-95 transition"
+            className="group flex flex-col items-center gap-1.5 rounded-2xl bg-gradient-to-b from-rose-50/90 to-white py-2.5 px-1 border border-rose-100/90 shadow-[0_6px_16px_rgba(217,27,92,0.08)] ring-1 ring-inset ring-white active:scale-95 transition"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#EC4899] to-[#D91B5C] text-white shadow-xs">
-              <Sparkles className="w-4 h-4" />
+            <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#F43F5E] via-[#EC4899] to-[#D91B5C] text-white shadow-[0_6px_14px_rgba(217,27,92,0.30)] ring-1 ring-inset ring-white/30">
+              <BookOpenText className="w-5 h-5" strokeWidth={2.1} />
             </span>
-            <span className="text-[10px] font-bold text-[#141414]">eBooks</span>
+            <span className="text-[11px] font-bold tracking-tight text-[#141414]">eBooks</span>
           </Link>
 
           <Link
             href="/account/loans"
-            className="flex flex-col items-center gap-1 rounded-xl bg-lime-50/80 py-2 px-1 border border-lime-100 active:scale-95 transition"
+            className="group flex flex-col items-center gap-1.5 rounded-2xl bg-gradient-to-b from-lime-50/90 to-white py-2.5 px-1 border border-lime-100/90 shadow-[0_6px_16px_rgba(101,163,13,0.08)] ring-1 ring-inset ring-white active:scale-95 transition"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#84CC16] to-[#4D7C0F] text-white shadow-xs">
-              <Library className="w-4 h-4" />
+            <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#84CC16] via-[#65A30D] to-[#4D7C0F] text-white shadow-[0_6px_14px_rgba(77,124,15,0.28)] ring-1 ring-inset ring-white/30">
+              <LibraryBig className="w-5 h-5" strokeWidth={2.1} />
             </span>
-            <span className="text-[10px] font-bold text-[#141414]">Borrow</span>
+            <span className="text-[11px] font-bold tracking-tight text-[#141414]">Borrow</span>
           </Link>
 
           <Link
             href="/account/card"
-            className="flex flex-col items-center gap-1 rounded-xl bg-amber-50/80 py-2 px-1 border border-amber-100 active:scale-95 transition"
+            className="group flex flex-col items-center gap-1.5 rounded-2xl bg-gradient-to-b from-amber-50/90 to-white py-2.5 px-1 border border-amber-100/90 shadow-[0_6px_16px_rgba(241,90,36,0.08)] ring-1 ring-inset ring-white active:scale-95 transition"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#F59E0B] to-[#EA580C] text-white shadow-xs">
-              <CreditCard className="w-4 h-4" />
+            <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#FBB03B] via-[#F59E0B] to-[#F15A24] text-white shadow-[0_6px_14px_rgba(241,90,36,0.30)] ring-1 ring-inset ring-white/30">
+              <IdCard className="w-5 h-5" strokeWidth={2.1} />
             </span>
-            <span className="text-[10px] font-bold text-[#141414]">Card</span>
+            <span className="text-[11px] font-bold tracking-tight text-[#141414]">Card</span>
           </Link>
         </div>
       </div>
