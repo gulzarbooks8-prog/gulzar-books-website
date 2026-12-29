@@ -26,6 +26,8 @@ export const metadata: Metadata = {
     "Discover print editions, digital PDF & EPUB books, and community library lending at Gulzar Books.",
   icons: {
     icon: "/gulzar-mark.png",
+    shortcut: "/gulzar-mark.png",
+    apple: "/gulzar-mark.png",
   },
 };
 
