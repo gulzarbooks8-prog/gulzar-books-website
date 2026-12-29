@@ -7,7 +7,7 @@ import { getPublicMediaUrl } from "@/lib/r2";
 import { BookDetailClient, EditionOption } from "@/components/BookDetailClient";
 import { BookCard } from "@/components/BookCard";
 import { mapBookToCard } from "@/lib/catalog";
-import { Star, ChevronRight } from "lucide-react";
+import { Star, ChevronRight, ArrowLeft } from "lucide-react";
 
 async function BookDetailContent({ slug }: { slug: string }) {
   await connection();
@@ -114,14 +114,40 @@ async function BookDetailContent({ slug }: { slug: string }) {
   };
 
   return (
-    <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-8 space-y-14">
+    <div className="w-full max-w-[1600px] mx-auto px-3.5 sm:px-8 lg:px-12 py-4 sm:py-8 space-y-8 sm:space-y-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-zinc-500">
+      {/* Mobile Compact Back + Badges */}
+      <div className="flex md:hidden items-center justify-between gap-2">
+        <Link
+          href="/books"
+          className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-[#141414] active:scale-95 transition"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>Catalog</span>
+        </Link>
+        <div className="flex items-center gap-1.5">
+          {categories[0]?.categories && (
+            <Link
+              href={`/categories/${categories[0].categories.slug}`}
+              className="rounded-full bg-sky-50 px-2.5 py-1 text-[11px] font-bold text-[#0A66A6]"
+            >
+              {categories[0].categories.name}
+            </Link>
+          )}
+          {book.is_staff_pick && (
+            <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#D91B5C] text-white">
+              Staff Pick
+            </span>
+          )}
+        </div>
+      </div>
+
+      {/* Desktop Breadcrumb */}
+      <nav aria-label="Breadcrumb" className="hidden md:flex items-center gap-1.5 text-xs text-zinc-500">
         <Link href="/" className="hover:text-[#0A66A6]">Home</Link>
         <ChevronRight className="w-3.5 h-3.5" />
         <Link href="/books" className="hover:text-[#0A66A6]">Books</Link>
@@ -138,9 +164,71 @@ async function BookDetailContent({ slug }: { slug: string }) {
       </nav>
 
       {/* Main Product Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-        {/* Left: Cover */}
-        <div className="lg:col-span-4 xl:col-span-3">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start">
+        {/* Mobile Side-by-Side Hero (Cover + Title + Author) */}
+        <div className="md:hidden rounded-3xl bg-white p-3.5 shadow-[0_6px_20px_rgba(15,23,42,0.06)] border border-slate-100 flex items-start gap-3.5">
+          <div
+            style={{ width: 112, height: 162 }}
+            className="shrink-0 rounded-2xl overflow-hidden bg-slate-100 shadow-md"
+          >
+            {coverUrl ? (
+              <img src={coverUrl} alt={book.title} className="w-full h-full object-cover block" />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center p-2 text-center bg-gradient-to-br from-sky-50 to-rose-50">
+                <span className="font-serif text-xs font-semibold text-[#0A66A6] line-clamp-3">
+                  {book.title}
+                </span>
+              </div>
+            )}
+          </div>
+          <div className="min-w-0 flex-1 space-y-1.5 py-0.5">
+            <h1 className="font-serif text-xl font-bold text-[#141414] leading-snug">
+              {book.title}
+            </h1>
+            {book.subtitle && (
+              <p className="text-xs text-slate-500 line-clamp-2">{book.subtitle}</p>
+            )}
+            {contributors.length > 0 && (
+              <div className="text-xs text-slate-700 pt-0.5">
+                By{" "}
+                {contributors.map(
+                  (c, idx) =>
+                    c.authors && (
+                      <span key={c.authors.id}>
+                        {idx > 0 && ", "}
+                        <Link
+                          href={`/authors/${c.authors.slug}`}
+                          className="font-semibold text-[#0A66A6]"
+                        >
+                          {c.authors.name}
+                        </Link>
+                      </span>
+                    )
+                )}
+              </div>
+            )}
+            <div className="flex flex-wrap gap-1.5 pt-1 text-[10px] font-semibold text-slate-500">
+              {book.language && (
+                <span className="rounded-full bg-slate-100 px-2 py-0.5 uppercase">
+                  {book.language}
+                </span>
+              )}
+              {book.publication_year && (
+                <span className="rounded-full bg-slate-100 px-2 py-0.5">
+                  {book.publication_year}
+                </span>
+              )}
+              {book.page_count && (
+                <span className="rounded-full bg-slate-100 px-2 py-0.5">
+                  {book.page_count} pages
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Desktop Left: Cover */}
+        <div className="hidden md:block lg:col-span-4 xl:col-span-3">
           <div className="clay-surface p-3 max-w-sm mx-auto">
             <div className="aspect-[2/3] w-full rounded-2xl overflow-hidden bg-zinc-50">
               {coverUrl ? (
@@ -154,9 +242,9 @@ async function BookDetailContent({ slug }: { slug: string }) {
           </div>
         </div>
 
-        {/* Right: Header + 2-column Details & Buy Box */}
+        {/* Right: Desktop Header + Shared Details & Buy Box */}
         <div className="lg:col-span-8 xl:col-span-9 space-y-6">
-          <div className="space-y-2">
+          <div className="hidden md:block space-y-2">
             <div className="flex flex-wrap gap-2">
               {categories.map(
                 (c) =>

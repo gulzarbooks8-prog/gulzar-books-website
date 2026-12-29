@@ -63,8 +63,8 @@ export default function CustomerRegisterPage() {
   }
 
   return (
-    <div className="bg-white min-h-[calc(100vh-140px)] flex items-center py-10">
-      <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+    <div className="bg-gradient-to-b from-sky-50/70 via-white to-white md:bg-white min-h-[calc(100vh-140px)] flex items-start md:items-center py-4 sm:py-10 pb-24 md:pb-10">
+      <div className="w-full max-w-[1400px] mx-auto px-3.5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         {/* Left: Brand Showcase */}
         <div className="hidden lg:block lg:col-span-6">
           <div className="clay-surface p-10 relative overflow-hidden space-y-8">
@@ -116,24 +116,26 @@ export default function CustomerRegisterPage() {
 
         {/* Right: Claymorphism Sign Up Card */}
         <div className="lg:col-span-6 flex justify-center">
-          <div className="w-full max-w-md clay-surface p-8 sm:p-10 space-y-6">
+          <div className="w-full max-w-md rounded-3xl bg-white p-5 sm:p-10 shadow-[0_14px_40px_rgba(15,23,42,0.07)] border border-slate-100/90 space-y-5 sm:space-y-6">
             {/* Mode Switcher */}
-            <div className="clay-pill p-1 grid grid-cols-2 gap-1">
+            <div className="rounded-full bg-slate-100 p-1 grid grid-cols-2 gap-1">
               <Link
                 href="/login"
-                className="py-2 text-center text-xs font-semibold text-zinc-600 hover:text-[#0A66A6]"
+                className="py-2.5 text-center text-xs font-bold text-slate-600 hover:text-[#0A66A6]"
               >
                 Sign In
               </Link>
-              <span className="clay-btn-primary py-2 text-center text-xs font-semibold">
+              <span className="clay-btn-primary py-2.5 text-center text-xs font-bold">
                 Create Account
               </span>
             </div>
 
             <div className="text-center space-y-1">
-              <img src="/gulzar-mark.png" alt="Gulzar Books" className="h-10 mx-auto mb-2 lg:hidden mix-blend-multiply" />
-              <h1 className="font-serif text-3xl font-semibold text-[#141414]">Create Account</h1>
-              <p className="text-sm text-zinc-500">Start reading and borrowing with Gulzar Books.</p>
+              <div className="lg:hidden w-12 h-12 rounded-2xl bg-sky-50/80 flex items-center justify-center mx-auto mb-2 shadow-xs">
+                <img src="/gulzar-mark.png" alt="Gulzar Books" className="h-8 w-auto mix-blend-multiply" />
+              </div>
+              <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#141414]">Create Account</h1>
+              <p className="text-xs sm:text-sm text-slate-500">Start reading and borrowing with Gulzar Books.</p>
             </div>
 
             {error && (

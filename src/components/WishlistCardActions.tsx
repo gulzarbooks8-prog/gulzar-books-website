@@ -2,13 +2,16 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { ShoppingBag, Trash2 } from "lucide-react";
 
 export function WishlistCardActions({
   bookId,
+  slug,
   firstSellableEditionId,
 }: {
   bookId: string;
+  slug?: string;
   firstSellableEditionId: string | null;
 }) {
   const router = useRouter();
@@ -45,24 +48,31 @@ export function WishlistCardActions({
   }
 
   return (
-    <div className="flex items-center gap-2 pt-2">
-      {firstSellableEditionId && (
+    <div className="flex items-center gap-1.5 pt-1">
+      {firstSellableEditionId ? (
         <button
           type="button"
           disabled={busy}
           onClick={moveToCart}
-          className="clay-btn-primary flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-semibold"
+          className="clay-btn-primary flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-2.5 text-[11px] font-bold truncate"
         >
-          <ShoppingBag className="w-3.5 h-3.5" />
-          Move to Cart
+          <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
+          <span>Move to Cart</span>
         </button>
+      ) : (
+        <Link
+          href={slug ? `/books/${slug}` : "/books"}
+          className="flex-1 inline-flex items-center justify-center py-2 px-2.5 rounded-full bg-sky-50 text-[#0A66A6] text-[11px] font-bold truncate"
+        >
+          View Details
+        </Link>
       )}
       <button
         type="button"
         disabled={busy}
         onClick={remove}
         aria-label="Remove from wishlist"
-        className="clay-pill p-2 text-[#D91B5C] hover:bg-rose-50"
+        className="rounded-full bg-rose-50 p-2 text-[#D91B5C] hover:bg-rose-100 shrink-0"
       >
         <Trash2 className="w-4 h-4" />
       </button>

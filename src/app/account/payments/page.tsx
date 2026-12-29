@@ -47,36 +47,50 @@ export default async function AccountPaymentsPage() {
   const currency = attempts[0]?.currency ?? "PKR";
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div>
-        <h1 className="font-serif text-3xl font-semibold text-[#141414]">Payment History</h1>
-        <p className="text-sm text-zinc-600 mt-0.5">Review payment attempts, collection status, and settled refunds.</p>
+        <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#141414]">Payment History</h1>
+        <p className="text-xs sm:text-sm text-slate-500 mt-0.5">Review payment attempts, collection status, and settled refunds.</p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="clay-card p-5">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#65A30D]">
-            <CheckCircle2 className="w-4 h-4" /> Total Collected
+      <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
+        <div className="rounded-2xl bg-white p-3 sm:p-5 shadow-[0_6px_18px_rgba(15,23,42,0.05)] border border-slate-100">
+          <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-[#4D7C0F]">
+            <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+            <span className="truncate">Collected</span>
           </div>
-          <div className="text-2xl font-bold text-[#141414] mt-1">{formatMoney(totalCollected, currency)}</div>
+          <div className="text-base sm:text-2xl font-extrabold text-[#141414] mt-1 truncate">
+            {formatMoney(totalCollected, currency)}
+          </div>
         </div>
-        <div className="clay-card p-5">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#D91B5C]">
-            <RotateCcw className="w-4 h-4" /> Total Refunded
+        <div className="rounded-2xl bg-white p-3 sm:p-5 shadow-[0_6px_18px_rgba(15,23,42,0.05)] border border-slate-100">
+          <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-[#D91B5C]">
+            <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+            <span className="truncate">Refunded</span>
           </div>
-          <div className="text-2xl font-bold text-[#D91B5C] mt-1">{formatMoney(totalRefunded, currency)}</div>
+          <div className="text-base sm:text-2xl font-extrabold text-[#D91B5C] mt-1 truncate">
+            {formatMoney(totalRefunded, currency)}
+          </div>
         </div>
-        <div className="clay-card p-5">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#0A66A6]">
-            <CreditCard className="w-4 h-4" /> Transactions
+        <div className="rounded-2xl bg-white p-3 sm:p-5 shadow-[0_6px_18px_rgba(15,23,42,0.05)] border border-slate-100">
+          <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-[#0A66A6]">
+            <CreditCard className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+            <span className="truncate">Txns</span>
           </div>
-          <div className="text-2xl font-bold text-[#0A66A6] mt-1">{attempts.length}</div>
+          <div className="text-base sm:text-2xl font-extrabold text-[#0A66A6] mt-1">{attempts.length}</div>
         </div>
       </div>
 
       {attempts.length === 0 ? (
-        <div className="clay-surface p-10 text-center text-sm text-zinc-500">
-          No payments recorded yet.
+        <div className="rounded-3xl bg-white p-8 sm:p-12 text-center shadow-[0_8px_24px_rgba(15,23,42,0.05)] border border-slate-100 space-y-2.5">
+          <div
+            style={{ background: "linear-gradient(135deg, #84CC16, #4D7C0F)" }}
+            className="w-12 h-12 rounded-[16px] text-white flex items-center justify-center mx-auto shadow-md"
+          >
+            <CreditCard className="w-6 h-6" />
+          </div>
+          <h2 className="font-serif text-lg font-bold text-[#141414]">No payments recorded yet</h2>
+          <p className="text-xs sm:text-sm text-slate-500">Your payment attempts and receipts will appear here.</p>
         </div>
       ) : (
         <div className="clay-surface overflow-hidden">

@@ -36,40 +36,42 @@ export default async function AccountOrdersPage({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="font-serif text-3xl font-semibold text-[#141414]">My Orders</h1>
-          <p className="text-sm text-zinc-600 mt-0.5">Track fulfillment, download invoices, and review past purchases.</p>
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#141414]">My Orders</h1>
+          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">Track fulfillment &amp; invoices.</p>
         </div>
-        <Link href="/books" className="clay-btn-primary px-5 py-2.5 text-xs font-semibold self-start">
-          Shop More Books
+        <Link href="/books" className="clay-btn-primary px-4 py-2 text-xs font-bold shrink-0">
+          Shop Books
         </Link>
       </div>
 
       {/* Filters */}
-      <div className="clay-surface p-4 space-y-3">
+      <div className="rounded-2xl bg-white p-3.5 shadow-[0_6px_18px_rgba(15,23,42,0.05)] border border-slate-100 space-y-2.5">
         <form className="flex gap-2">
-          <div className="relative flex-1">
-            <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-3" />
+          <div className="relative flex-1 min-w-0">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
             <input
               type="text"
               name="q"
               defaultValue={sp.q ?? ""}
-              placeholder="Search by order reference (e.g. ORD-...)..."
-              className="clay-input w-full pl-10 pr-3.5 py-2.5 text-sm"
+              placeholder="Order reference (ORD-...)"
+              className="clay-input w-full pl-9 pr-3 py-2 text-xs sm:text-sm"
             />
           </div>
-          <button type="submit" className="clay-btn-primary px-5 py-2.5 text-sm font-medium">
+          <button type="submit" className="clay-btn-primary px-4 py-2 text-xs font-bold shrink-0">
             Search
           </button>
         </form>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
           {statuses.map((st) => (
             <Link
               key={st || "all"}
               href={st ? `/account/orders?status=${st}` : "/account/orders"}
-              className={`clay-pill px-3.5 py-1.5 text-xs font-semibold capitalize ${
-                (sp.status ?? "") === st ? "bg-sky-50 text-[#0A66A6] border-sky-200" : "text-zinc-600"
+              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold capitalize transition ${
+                (sp.status ?? "") === st
+                  ? "bg-[#0A66A6] text-white shadow-xs"
+                  : "bg-slate-100 text-slate-600"
               }`}
             >
               {st || "All Orders"}
@@ -79,10 +81,17 @@ export default async function AccountOrdersPage({
       </div>
 
       {(orders ?? []).length === 0 ? (
-        <div className="clay-surface p-12 text-center space-y-3">
-          <ShoppingBag className="w-10 h-10 text-[#0095D9] mx-auto" />
-          <h2 className="font-serif text-xl font-semibold">No matching orders</h2>
-          <p className="text-sm text-zinc-500">When you purchase print or digital books, they will appear here.</p>
+        <div className="rounded-3xl bg-white p-8 sm:p-12 text-center shadow-[0_8px_24px_rgba(15,23,42,0.05)] border border-slate-100 space-y-3">
+          <div
+            style={{ background: "linear-gradient(135deg, #00AEEF, #0A66A6)" }}
+            className="w-13 h-13 rounded-[16px] text-white flex items-center justify-center mx-auto shadow-md"
+          >
+            <ShoppingBag className="w-6 h-6" />
+          </div>
+          <h2 className="font-serif text-lg sm:text-xl font-bold text-[#141414]">No matching orders</h2>
+          <p className="text-xs sm:text-sm text-slate-500 max-w-xs mx-auto">
+            When you purchase print or digital books, they will appear here.
+          </p>
         </div>
       ) : (
         <div className="space-y-3">

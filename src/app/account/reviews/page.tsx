@@ -96,24 +96,27 @@ export default function AccountReviewsPage() {
       </div>
 
       {/* Stats Strip */}
-      <div className="grid grid-cols-3 gap-4">
-        <div className="clay-card p-4">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0A66A6]">
-            <MessageSquare className="w-4 h-4" /> Total Reviews
+      <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
+        <div className="rounded-2xl bg-white p-3 sm:p-4 shadow-[0_6px_18px_rgba(15,23,42,0.05)] border border-slate-100">
+          <div className="flex items-center gap-1 text-[11px] sm:text-xs font-bold text-[#0A66A6]">
+            <MessageSquare className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">Total</span>
           </div>
-          <div className="text-2xl font-bold text-[#0A66A6] mt-1">{reviews.length}</div>
+          <div className="text-xl sm:text-2xl font-extrabold text-[#0A66A6] mt-1">{reviews.length}</div>
         </div>
-        <div className="clay-card p-4">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#65A30D]">
-            <CheckCircle2 className="w-4 h-4" /> Published
+        <div className="rounded-2xl bg-white p-3 sm:p-4 shadow-[0_6px_18px_rgba(15,23,42,0.05)] border border-slate-100">
+          <div className="flex items-center gap-1 text-[11px] sm:text-xs font-bold text-[#4D7C0F]">
+            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">Published</span>
           </div>
-          <div className="text-2xl font-bold text-[#65A30D] mt-1">{approvedCount}</div>
+          <div className="text-xl sm:text-2xl font-extrabold text-[#4D7C0F] mt-1">{approvedCount}</div>
         </div>
-        <div className="clay-card p-4">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-600">
-            <Clock className="w-4 h-4" /> Avg. Rating ({pendingCount} pending)
+        <div className="rounded-2xl bg-white p-3 sm:p-4 shadow-[0_6px_18px_rgba(15,23,42,0.05)] border border-slate-100">
+          <div className="flex items-center gap-1 text-[11px] sm:text-xs font-bold text-amber-600">
+            <Clock className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">Avg ({pendingCount})</span>
           </div>
-          <div className="text-2xl font-bold text-amber-600 mt-1">{avgRating} ★</div>
+          <div className="text-xl sm:text-2xl font-extrabold text-amber-600 mt-1">{avgRating} ★</div>
         </div>
       </div>
 

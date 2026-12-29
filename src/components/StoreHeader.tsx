@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Heart, ShoppingBag, User, BookOpen } from "lucide-react";
+import { Heart, Search, ShoppingBag, User, BookOpen, X } from "lucide-react";
 import { LiveSearchBar } from "@/components/LiveSearchBar";
 
 interface HeaderUser {
@@ -20,6 +20,7 @@ export function StoreHeader() {
   const [cartCount, setCartCount] = useState(0);
   const [swallowCart, setSwallowCart] = useState(false);
   const [swallowWish, setSwallowWish] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
 
   const loadHeaderState = useCallback(() => {
     fetch("/api/account/me", { cache: "no-store" })
@@ -34,6 +35,7 @@ export function StoreHeader() {
 
   useEffect(() => {
     loadHeaderState();
+    setMobileSearchOpen(false);
   }, [pathname, loadHeaderState]);
 
   useEffect(() => {
@@ -115,6 +117,18 @@ export function StoreHeader() {
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-2.5">
+          <button
+            type="button"
+            onClick={() => setMobileSearchOpen((v) => !v)}
+            aria-label="Search books"
+            className={`md:hidden clay-pill p-2 inline-flex items-center justify-center transition ${
+              mobileSearchOpen
+                ? "bg-[#0A66A6] text-white"
+                : "text-[#0A66A6] hover:bg-sky-50"
+            }`}
+          >
+            {mobileSearchOpen ? <X className="w-4 h-4" /> : <Search className="w-4 h-4" />}
+          </button>
           <Link
             id="gulzar-header-wishlist"
             href="/account/wishlist"
@@ -191,10 +205,12 @@ export function StoreHeader() {
         </div>
       </div>
 
-      {/* Mobile Search Bar */}
-      <div className="md:hidden px-4 pb-3 pt-0.5">
-        <LiveSearchBar className="w-full" />
-      </div>
+      {/* Expandable Mobile Search Bar (opens on magnifying glass tap) */}
+      {mobileSearchOpen && (
+        <div className="md:hidden px-3.5 pb-3 pt-1 border-t border-slate-100 bg-white">
+          <LiveSearchBar className="w-full" />
+        </div>
+      )}
     </header>
   );
 }

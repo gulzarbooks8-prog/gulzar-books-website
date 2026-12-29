@@ -238,9 +238,9 @@ export default function AccountProfilePage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div>
-          <h1 className="font-serif text-3xl font-semibold text-[#141414]">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#141414]">
             Reader Profile &amp; Lending KYC
           </h1>
           <p className="text-sm text-zinc-600 mt-0.5">
@@ -264,14 +264,14 @@ export default function AccountProfilePage() {
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
         {/* Left: Comprehensive Reader Profile */}
-        <form onSubmit={saveProfile} className="xl:col-span-7 clay-surface p-6 sm:p-7 space-y-5">
-          <div className="flex items-center justify-between pb-3 border-b border-zinc-100">
-            <div className="flex items-center gap-2 font-serif text-xl font-semibold text-[#141414]">
-              <User className="w-5 h-5 text-[#0095D9]" />
-              Personal &amp; Academic Information
+        <form onSubmit={saveProfile} className="xl:col-span-7 rounded-3xl bg-white p-4 sm:p-7 shadow-[0_8px_24px_rgba(15,23,42,0.05)] border border-slate-100 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-100">
+            <div className="flex items-center gap-2 font-serif text-lg sm:text-xl font-bold text-[#141414]">
+              <User className="w-5 h-5 text-[#0095D9] shrink-0" />
+              <span>Personal &amp; Academic Info</span>
             </div>
             {isVerified && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-lime-50 text-[#4D7C0F] text-xs font-semibold">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-lime-50 text-[#4D7C0F] text-[11px] font-bold shrink-0">
                 <CheckCircle2 className="w-3.5 h-3.5" /> Email Verified
               </span>
             )}

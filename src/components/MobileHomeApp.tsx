@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import {
   BookMarked,
@@ -10,7 +13,6 @@ import {
 } from "lucide-react";
 import type { BookCardData } from "@/components/BookCard";
 import { BookCardAddButton, BookCardWishlistButton } from "@/components/BookCardActions";
-import { LiveSearchBar } from "@/components/LiveSearchBar";
 import { formatDateLocal, formatMoney } from "@/lib/format";
 import { getPublicMediaUrl } from "@/lib/r2";
 
@@ -44,6 +46,44 @@ interface PromoItem {
   description: string | null;
 }
 
+const LOGO_CATEGORY_PALETTES = [
+  {
+    idle: "bg-sky-50/90 text-[#0A66A6]",
+    badge: "bg-white text-[#0A66A6]",
+    active:
+      "bg-gradient-to-r from-[#00AEEF] to-[#0A66A6] text-white shadow-[0_6px_14px_rgba(10,102,166,0.30)]",
+    activeBadge: "bg-white/25 text-white",
+  },
+  {
+    idle: "bg-rose-50/90 text-[#D91B5C]",
+    badge: "bg-white text-[#D91B5C]",
+    active:
+      "bg-gradient-to-r from-[#F43F5E] to-[#D91B5C] text-white shadow-[0_6px_14px_rgba(217,27,92,0.30)]",
+    activeBadge: "bg-white/25 text-white",
+  },
+  {
+    idle: "bg-lime-50/90 text-[#4D7C0F]",
+    badge: "bg-white text-[#4D7C0F]",
+    active:
+      "bg-gradient-to-r from-[#7AC143] to-[#4D7C0F] text-white shadow-[0_6px_14px_rgba(77,124,15,0.28)]",
+    activeBadge: "bg-white/25 text-white",
+  },
+  {
+    idle: "bg-orange-50/90 text-[#F15A24]",
+    badge: "bg-white text-[#F15A24]",
+    active:
+      "bg-gradient-to-r from-[#FB923C] to-[#F15A24] text-white shadow-[0_6px_14px_rgba(241,90,36,0.28)]",
+    activeBadge: "bg-white/25 text-white",
+  },
+  {
+    idle: "bg-amber-50/90 text-amber-700",
+    badge: "bg-white text-amber-700",
+    active:
+      "bg-gradient-to-r from-[#FBB03B] to-[#D97706] text-white shadow-[0_6px_14px_rgba(245,158,11,0.28)]",
+    activeBadge: "bg-white/25 text-white",
+  },
+];
+
 /**
  * Compact rectangular portrait book card for mobile horizontal shelves:
  * Image (+ Wishlist heart overlay) -> Title -> Price -> Add to Cart button.
@@ -58,9 +98,8 @@ function MobileRectBookCard({ book }: { book: BookCardData }) {
   return (
     <div
       style={{ width: 136, minWidth: 136, maxWidth: 136 }}
-      className="snap-start shrink-0 rounded-2xl bg-white border border-slate-200/90 shadow-[0_4px_14px_rgba(15,23,42,0.06)] overflow-hidden flex flex-col"
+      className="snap-start shrink-0 rounded-2xl bg-white shadow-[0_6px_18px_rgba(15,23,42,0.06)] overflow-hidden flex flex-col"
     >
-      {/* Rectangular Cover Image with Heart Button on Top */}
       <div
         style={{ width: 136, height: 184 }}
         className="relative bg-slate-100 overflow-hidden shrink-0"
@@ -90,7 +129,6 @@ function MobileRectBookCard({ book }: { book: BookCardData }) {
         <BookCardWishlistButton bookId={book.id} />
       </div>
 
-      {/* Title, Price & Add to Cart directly below */}
       <div className="p-2.5 flex-1 flex flex-col justify-between gap-1.5 bg-white">
         <Link href={`/books/${book.slug}`} className="block space-y-0.5">
           <h3 className="font-serif font-semibold text-[12px] leading-snug text-[#141414] line-clamp-2">
@@ -141,12 +179,17 @@ export function MobileHomeApp({
   events: EventItem[];
   promos: PromoItem[];
 }) {
+  const [selectedSlug, setSelectedSlug] = useState<string>("all");
   const categoriesWithBooks = categories.filter((c) => c.books.length > 0);
+  const selectedCategory =
+    selectedSlug === "all"
+      ? null
+      : categoriesWithBooks.find((c) => c.slug === selectedSlug) ?? null;
 
   return (
     <div className="md:hidden bg-[#F4F7FB] min-h-screen pb-24">
-      {/* Native App Top Search & Quick Actions */}
-      <div className="bg-white px-3.5 pt-2.5 pb-3.5 rounded-b-3xl shadow-[0_6px_18px_rgba(15,23,42,0.05)] border-b border-slate-100 space-y-3">
+      {/* Compact Native App Header Strip + 4 Borderless Quick Action Tiles */}
+      <div className="bg-white px-3.5 pt-2.5 pb-4 rounded-b-3xl shadow-[0_6px_20px_rgba(15,23,42,0.05)] space-y-3">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-wider text-[#0A66A6]">
@@ -158,21 +201,20 @@ export function MobileHomeApp({
           </div>
           <Link
             href="/offers"
-            className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-[#D91B5C] border border-rose-100 active:scale-95 transition"
+            className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-[#D91B5C] active:scale-95 transition"
           >
             <Tag className="w-3 h-3" />
             <span>Offers</span>
           </Link>
         </div>
 
-        <LiveSearchBar />
-
-        <div className="grid grid-cols-4 gap-2.5 pt-0.5">
+        {/* 4-Column Quick Action Launcher (Zero dark outlines, pure soft clay cards) */}
+        <div className="grid grid-cols-4 gap-2.5">
           <Link
             href="/books"
-            className="group flex flex-col items-center gap-1.5 rounded-2xl bg-gradient-to-b from-sky-50/90 to-white py-2.5 px-1 border border-sky-100/90 shadow-[0_6px_16px_rgba(10,102,166,0.08)] ring-1 ring-inset ring-white active:scale-95 transition"
+            className="flex flex-col items-center gap-1.5 rounded-2xl bg-sky-50/70 py-2.5 px-1 shadow-[0_6px_14px_rgba(10,102,166,0.08)] active:scale-95 transition"
           >
-            <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#00AEEF] via-[#0095D9] to-[#0A66A6] text-white shadow-[0_6px_14px_rgba(10,102,166,0.32)] ring-1 ring-inset ring-white/30">
+            <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#00AEEF] via-[#0095D9] to-[#0A66A6] text-white shadow-[0_6px_14px_rgba(10,102,166,0.32)]">
               <BookMarked className="w-5 h-5" strokeWidth={2.1} />
             </span>
             <span className="text-[11px] font-bold tracking-tight text-[#141414]">Catalog</span>
@@ -180,9 +222,9 @@ export function MobileHomeApp({
 
           <Link
             href="/account/library"
-            className="group flex flex-col items-center gap-1.5 rounded-2xl bg-gradient-to-b from-rose-50/90 to-white py-2.5 px-1 border border-rose-100/90 shadow-[0_6px_16px_rgba(217,27,92,0.08)] ring-1 ring-inset ring-white active:scale-95 transition"
+            className="flex flex-col items-center gap-1.5 rounded-2xl bg-rose-50/70 py-2.5 px-1 shadow-[0_6px_14px_rgba(217,27,92,0.08)] active:scale-95 transition"
           >
-            <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#F43F5E] via-[#EC4899] to-[#D91B5C] text-white shadow-[0_6px_14px_rgba(217,27,92,0.30)] ring-1 ring-inset ring-white/30">
+            <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#F43F5E] via-[#EC4899] to-[#D91B5C] text-white shadow-[0_6px_14px_rgba(217,27,92,0.30)]">
               <BookOpenText className="w-5 h-5" strokeWidth={2.1} />
             </span>
             <span className="text-[11px] font-bold tracking-tight text-[#141414]">eBooks</span>
@@ -190,9 +232,9 @@ export function MobileHomeApp({
 
           <Link
             href="/account/loans"
-            className="group flex flex-col items-center gap-1.5 rounded-2xl bg-gradient-to-b from-lime-50/90 to-white py-2.5 px-1 border border-lime-100/90 shadow-[0_6px_16px_rgba(101,163,13,0.08)] ring-1 ring-inset ring-white active:scale-95 transition"
+            className="flex flex-col items-center gap-1.5 rounded-2xl bg-lime-50/70 py-2.5 px-1 shadow-[0_6px_14px_rgba(101,163,13,0.08)] active:scale-95 transition"
           >
-            <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#84CC16] via-[#65A30D] to-[#4D7C0F] text-white shadow-[0_6px_14px_rgba(77,124,15,0.28)] ring-1 ring-inset ring-white/30">
+            <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#84CC16] via-[#65A30D] to-[#4D7C0F] text-white shadow-[0_6px_14px_rgba(77,124,15,0.28)]">
               <LibraryBig className="w-5 h-5" strokeWidth={2.1} />
             </span>
             <span className="text-[11px] font-bold tracking-tight text-[#141414]">Borrow</span>
@@ -200,9 +242,9 @@ export function MobileHomeApp({
 
           <Link
             href="/account/card"
-            className="group flex flex-col items-center gap-1.5 rounded-2xl bg-gradient-to-b from-amber-50/90 to-white py-2.5 px-1 border border-amber-100/90 shadow-[0_6px_16px_rgba(241,90,36,0.08)] ring-1 ring-inset ring-white active:scale-95 transition"
+            className="flex flex-col items-center gap-1.5 rounded-2xl bg-amber-50/70 py-2.5 px-1 shadow-[0_6px_14px_rgba(241,90,36,0.08)] active:scale-95 transition"
           >
-            <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#FBB03B] via-[#F59E0B] to-[#F15A24] text-white shadow-[0_6px_14px_rgba(241,90,36,0.30)] ring-1 ring-inset ring-white/30">
+            <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#FBB03B] via-[#F59E0B] to-[#F15A24] text-white shadow-[0_6px_14px_rgba(241,90,36,0.30)]">
               <IdCard className="w-5 h-5" strokeWidth={2.1} />
             </span>
             <span className="text-[11px] font-bold tracking-tight text-[#141414]">Card</span>
@@ -211,9 +253,9 @@ export function MobileHomeApp({
       </div>
 
       <div className="space-y-5 pt-4">
-        {/* Horizontal Category Chips */}
+        {/* Interactive Logo-Colored Category Pills */}
         {categories.length > 0 && (
-          <section className="space-y-1.5">
+          <section className="space-y-2">
             <div className="px-3.5 flex items-center justify-between">
               <h2 className="text-xs font-bold uppercase tracking-wider text-slate-600">
                 Categories
@@ -223,17 +265,69 @@ export function MobileHomeApp({
               </Link>
             </div>
             <div className="flex gap-2 overflow-x-auto px-3.5 no-scrollbar pb-1">
-              {categories.map((cat) => (
-                <Link
-                  key={cat.id}
-                  href={`/categories/${cat.slug}`}
-                  className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-white border border-slate-200/80 px-3 py-1.5 text-xs font-semibold text-[#141414] shadow-2xs active:scale-95 transition"
+              <button
+                type="button"
+                onClick={() => setSelectedSlug("all")}
+                className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold outline-none focus:outline-none transition active:scale-95 ${
+                  selectedSlug === "all"
+                    ? "bg-gradient-to-r from-[#0095D9] via-[#D91B5C] to-[#F15A24] text-white shadow-[0_6px_14px_rgba(10,102,166,0.28)]"
+                    : "bg-white text-[#141414] shadow-2xs"
+                }`}
+              >
+                <span>All</span>
+                <span
+                  className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                    selectedSlug === "all"
+                      ? "bg-white/25 text-white"
+                      : "bg-slate-100 text-[#0A66A6]"
+                  }`}
                 >
-                  <span>{cat.name}</span>
-                  <span className="rounded-full bg-sky-50 px-1.5 py-0.5 text-[10px] font-bold text-[#0A66A6]">
-                    {cat.count}
-                  </span>
-                </Link>
+                  {allCards.length}
+                </span>
+              </button>
+
+              {categories.map((cat, idx) => {
+                const palette = LOGO_CATEGORY_PALETTES[idx % LOGO_CATEGORY_PALETTES.length];
+                const isSelected = selectedSlug === cat.slug;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setSelectedSlug(isSelected ? "all" : cat.slug)}
+                    className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold outline-none focus:outline-none transition active:scale-95 ${
+                      isSelected ? palette.active : `${palette.idle} shadow-2xs`
+                    }`}
+                  >
+                    <span>{cat.name}</span>
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                        isSelected ? palette.activeBadge : palette.badge
+                      }`}
+                    >
+                      {cat.count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* Selected Category Filtered Shelf (when a category pill is tapped) */}
+        {selectedCategory && (
+          <section className="space-y-2">
+            <div className="flex items-center justify-between px-3.5">
+              <h2 className="text-sm font-bold text-[#141414]">{selectedCategory.name}</h2>
+              <Link
+                href={`/categories/${selectedCategory.slug}`}
+                className="text-xs font-semibold text-[#0A66A6]"
+              >
+                Open page →
+              </Link>
+            </div>
+            <div className="flex gap-2.5 overflow-x-auto snap-x snap-mandatory px-3.5 no-scrollbar pb-1">
+              {selectedCategory.books.map((b) => (
+                <MobileRectBookCard key={`sel-${b.id}`} book={b} />
               ))}
             </div>
           </section>
@@ -277,24 +371,25 @@ export function MobileHomeApp({
         )}
 
         {/* Category-by-Category Horizontal Shelves */}
-        {categoriesWithBooks.map((cat) => (
-          <section key={cat.id} className="space-y-2">
-            <div className="flex items-center justify-between px-3.5">
-              <h2 className="text-sm font-bold text-[#141414]">{cat.name}</h2>
-              <Link
-                href={`/categories/${cat.slug}`}
-                className="text-xs font-semibold text-[#0A66A6]"
-              >
-                See all →
-              </Link>
-            </div>
-            <div className="flex gap-2.5 overflow-x-auto snap-x snap-mandatory px-3.5 no-scrollbar pb-1">
-              {cat.books.map((b) => (
-                <MobileRectBookCard key={`${cat.id}-${b.id}`} book={b} />
-              ))}
-            </div>
-          </section>
-        ))}
+        {!selectedCategory &&
+          categoriesWithBooks.map((cat) => (
+            <section key={cat.id} className="space-y-2">
+              <div className="flex items-center justify-between px-3.5">
+                <h2 className="text-sm font-bold text-[#141414]">{cat.name}</h2>
+                <Link
+                  href={`/categories/${cat.slug}`}
+                  className="text-xs font-semibold text-[#0A66A6]"
+                >
+                  See all →
+                </Link>
+              </div>
+              <div className="flex gap-2.5 overflow-x-auto snap-x snap-mandatory px-3.5 no-scrollbar pb-1">
+                {cat.books.map((b) => (
+                  <MobileRectBookCard key={`${cat.id}-${b.id}`} book={b} />
+                ))}
+              </div>
+            </section>
+          ))}
 
         {/* Featured Collection Horizontal Shelf */}
         {featured.length > 0 && (
@@ -344,7 +439,7 @@ export function MobileHomeApp({
                 <Link
                   key={p.id}
                   href="/news"
-                  className="snap-start shrink-0 w-[220px] rounded-2xl bg-white border border-slate-200/80 p-3 shadow-2xs space-y-1"
+                  className="snap-start shrink-0 w-[220px] rounded-2xl bg-white p-3 shadow-[0_4px_12px_rgba(15,23,42,0.05)] space-y-1"
                 >
                   <div className="inline-flex items-center gap-1 text-[10px] font-bold text-[#65A30D] uppercase">
                     <Newspaper className="w-3 h-3" />
@@ -362,7 +457,7 @@ export function MobileHomeApp({
                 <Link
                   key={ev.id}
                   href="/events"
-                  className="snap-start shrink-0 w-[220px] rounded-2xl bg-white border border-slate-200/80 p-3 shadow-2xs space-y-1"
+                  className="snap-start shrink-0 w-[220px] rounded-2xl bg-white p-3 shadow-[0_4px_12px_rgba(15,23,42,0.05)] space-y-1"
                 >
                   <div className="inline-flex items-center gap-1 text-[10px] font-bold text-[#F15A24] uppercase">
                     <Calendar className="w-3 h-3" />

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { BookCard } from "@/components/BookCard";
+import { MobileCatalogView } from "@/components/MobileCatalogView";
 import { mapBookToCard } from "@/lib/catalog";
 
 async function CategoryContent({ slug }: { slug: string }) {
@@ -25,9 +26,17 @@ async function CategoryContent({ slug }: { slug: string }) {
     .eq("books.status", "published");
 
   const cards = (links ?? []).map((l) => mapBookToCard(l.books as unknown as Record<string, unknown>));
+  const mobileBooks = cards.map((c) => ({ ...c, categorySlugs: [slug] }));
 
   return (
-    <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-8 space-y-6">
+    <>
+      <MobileCatalogView
+        title={cat.name}
+        subtitle={cat.description ?? `${cards.length} books in ${cat.name}`}
+        backHref="/books"
+        books={mobileBooks}
+      />
+      <div className="hidden md:block w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-8 space-y-6">
       <div>
         <h1 className="font-serif text-3xl font-semibold">{cat.name}</h1>
         {cat.description && <p className="text-sm text-zinc-600 mt-1">{cat.description}</p>}
@@ -39,7 +48,8 @@ async function CategoryContent({ slug }: { slug: string }) {
           {cards.map((b) => <BookCard key={b.id} book={b} />)}
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 }
 

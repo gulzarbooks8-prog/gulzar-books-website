@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { normalizeSearchText } from "@/lib/format";
 import { BookCard } from "@/components/BookCard";
+import { MobileCatalogView } from "@/components/MobileCatalogView";
 import { mapBookToCard } from "@/lib/catalog";
 
 async function BooksCatalogContent({
@@ -60,9 +61,24 @@ async function BooksCatalogContent({
   }
 
   const cards = filtered.map((b) => mapBookToCard(b as unknown as Record<string, unknown>));
+  const mobileBooks = filtered.map((b) => ({
+    ...mapBookToCard(b as unknown as Record<string, unknown>),
+    categorySlugs: ((b.book_categories as unknown as Array<{ categories?: { slug: string } | null }>) ?? [])
+      .map((bc) => bc.categories?.slug)
+      .filter((s): s is string => Boolean(s)),
+  }));
 
   return (
-    <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-8 space-y-6">
+    <>
+      <MobileCatalogView
+        title={sp.q ? `Search: "${sp.q}"` : "Catalog"}
+        books={mobileBooks}
+        categories={(categories ?? []).map((c) => ({ id: c.id, name: c.name, slug: c.slug }))}
+        initialCategory={sp.category ?? ""}
+        initialFormat={sp.format ?? ""}
+        initialQuery={sp.q ?? ""}
+      />
+      <div className="hidden md:block w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-8 space-y-6">
       <div>
         <h1 className="font-serif text-3xl font-semibold">
           {sp.q ? `Search: "${sp.q}"` : "Browse Books"}
@@ -133,7 +149,8 @@ async function BooksCatalogContent({
           ))}
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 }
 

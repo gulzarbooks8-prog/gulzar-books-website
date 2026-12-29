@@ -267,24 +267,24 @@ export function LibraryCardStudio({
       `}</style>
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div className="rounded-3xl bg-gradient-to-br from-sky-50/80 via-white to-rose-50/50 p-4 sm:p-6 border border-slate-100 shadow-[0_6px_20px_rgba(15,23,42,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0A66A6]">
+          <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#0A66A6]">
             <Sparkles className="w-3.5 h-3.5" />
-            Quetta Library Membership · Rs. 500 All-Inclusive
+            Quetta Library Membership · Rs. 500
           </span>
-          <h1 className="font-serif text-3xl font-semibold text-zinc-900 mt-0.5">
-            Gulzar 3-Month Library Card
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#141414] mt-0.5">
+            3-Month Library Card
           </h1>
-          <p className="text-sm text-zinc-600 mt-1">
-            One unified <strong>Rs. 500</strong> package includes both your <strong>Printed PVC Card</strong> and <strong>3 Months of Free Home Book Borrowing</strong> in Quetta (activated after KYC approval).
+          <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-xl">
+            Includes your <strong>Printed PVC Card</strong> + <strong>3 Months Free Home Borrowing</strong> in Quetta.
           </p>
         </div>
 
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex items-center gap-2 px-5 py-2.5 clay-btn-primary text-sm font-semibold self-start sm:self-auto"
+          className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 clay-btn-primary text-xs sm:text-sm font-bold shrink-0"
         >
           <Printer className="w-4 h-4" />
           Print Card (85.6 × 54 mm)
@@ -310,8 +310,8 @@ export function LibraryCardStudio({
       )}
 
       {/* Status Strip */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="clay-card p-4 flex items-center gap-3.5">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4">
+        <div className="rounded-2xl bg-white p-3.5 sm:p-4 shadow-[0_6px_18px_rgba(15,23,42,0.05)] border border-slate-100 flex items-center gap-3">
           <div
             className={`w-11 h-11 rounded-2xl text-white flex items-center justify-center shadow-md shrink-0 ${
               kycApproved

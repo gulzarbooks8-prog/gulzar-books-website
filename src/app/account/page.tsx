@@ -45,7 +45,7 @@ export default async function AccountOverviewPage() {
       value: openOrders ?? 0,
       href: "/account/orders",
       icon: ShoppingBag,
-      tone: "bg-sky-50 text-[#0A66A6] border-sky-100",
+      gradient: "linear-gradient(135deg, #00AEEF, #0A66A6)",
       numColor: "text-[#0A66A6]",
     },
     {
@@ -53,7 +53,7 @@ export default async function AccountOverviewPage() {
       value: readyPickups ?? 0,
       href: "/account/reservations",
       icon: Bookmark,
-      tone: "bg-orange-50 text-[#F15A24] border-orange-100",
+      gradient: "linear-gradient(135deg, #FB923C, #F15A24)",
       numColor: "text-[#F15A24]",
     },
     {
@@ -61,15 +61,15 @@ export default async function AccountOverviewPage() {
       value: activeLoans ?? 0,
       href: "/account/loans",
       icon: Library,
-      tone: "bg-lime-50 text-[#65A30D] border-lime-100",
-      numColor: "text-[#65A30D]",
+      gradient: "linear-gradient(135deg, #84CC16, #4D7C0F)",
+      numColor: "text-[#4D7C0F]",
     },
     {
       label: "Digital eBooks",
       value: ebooks ?? 0,
       href: "/account/library",
       icon: BookOpen,
-      tone: "bg-rose-50 text-[#D91B5C] border-rose-100",
+      gradient: "linear-gradient(135deg, #F43F5E, #D91B5C)",
       numColor: "text-[#D91B5C]",
     },
     {
@@ -77,54 +77,74 @@ export default async function AccountOverviewPage() {
       value: unreadNotifs ?? 0,
       href: "/account/notifications",
       icon: Bell,
-      tone: "bg-amber-50 text-amber-600 border-amber-100",
+      gradient: "linear-gradient(135deg, #FBB03B, #D97706)",
       numColor: "text-amber-600",
     },
   ];
 
   return (
-    <div className="space-y-8">
-      {/* Welcome Banner */}
-      <section className="clay-surface p-6 sm:p-8 relative overflow-hidden">
-        <div className="pointer-events-none absolute -right-16 -top-16 w-56 h-56 rounded-full bg-[#0095D9]/10 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-16 left-1/3 w-56 h-56 rounded-full bg-[#D91B5C]/10 blur-3xl" />
+    <div className="space-y-6">
+      {/* Premium Reader Hero Banner */}
+      <section
+        style={{ background: "linear-gradient(135deg, #0A66A6 0%, #0E7490 55%, #0095D9 100%)" }}
+        className="rounded-3xl p-5 sm:p-8 text-white relative overflow-hidden shadow-[0_14px_34px_rgba(10,102,166,0.24)]"
+      >
+        <div className="pointer-events-none absolute -right-12 -top-12 w-48 h-48 rounded-full bg-white/10 blur-2xl" />
+        <div className="pointer-events-none absolute -bottom-14 left-1/4 w-48 h-48 rounded-full bg-[#D91B5C]/25 blur-2xl" />
         <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 text-[#0A66A6] text-xs font-semibold">
-              <Sparkles className="w-3.5 h-3.5 text-[#D91B5C]" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-white text-[11px] font-bold backdrop-blur-xs">
+              <Sparkles className="w-3.5 h-3.5 text-[#FBB03B]" />
               Reader Dashboard
             </span>
-            <h1 className="font-serif text-3xl font-semibold text-[#141414] mt-2">
+            <h1 className="font-serif text-2xl sm:text-3xl font-bold mt-2 leading-tight">
               Welcome back, {profile?.full_name || "Reader"}
             </h1>
-            <p className="text-sm text-zinc-600 mt-1">
-              Track your orders, download licensed eBooks, manage library loans, and view your full activity.
+            <p className="text-xs sm:text-sm text-white/85 mt-1 max-w-xl">
+              Track orders, open licensed eBooks, manage your library card &amp; loans.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2.5">
-            <Link href="/books" className="clay-btn-primary px-5 py-2.5 text-xs font-semibold">
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/books"
+              className="rounded-full bg-white px-4 py-2 text-xs font-bold text-[#0A66A6] shadow-sm active:scale-95 transition"
+            >
               Browse Books
             </Link>
-            <Link href="/account/support" className="clay-pill px-4 py-2.5 text-xs font-semibold text-[#141414] inline-flex items-center gap-1.5">
-              <LifeBuoy className="w-3.5 h-3.5 text-[#0A66A6]" />
+            <Link
+              href="/account/support"
+              className="rounded-full bg-white/15 px-4 py-2 text-xs font-bold text-white border border-white/25 inline-flex items-center gap-1.5 active:scale-95 transition"
+            >
+              <LifeBuoy className="w-3.5 h-3.5" />
               Get Help
             </Link>
           </div>
         </div>
       </section>
 
-      {/* 5 Colorful Claymorphism KPI Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+      {/* 5 Colorful App KPI Cards */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
         {cards.map((c) => {
           const Icon = c.icon;
           return (
-            <Link key={c.label} href={c.href} className="clay-card p-4 space-y-3 block">
-              <div className={`w-10 h-10 rounded-2xl border flex items-center justify-center ${c.tone}`}>
+            <Link
+              key={c.label}
+              href={c.href}
+              className="rounded-2xl bg-white p-3.5 sm:p-4 shadow-[0_6px_18px_rgba(15,23,42,0.05)] border border-slate-100 flex items-center gap-3 active:scale-[0.98] transition"
+            >
+              <div
+                style={{ background: c.gradient }}
+                className="w-10 h-10 rounded-[13px] text-white flex items-center justify-center shrink-0 shadow-sm"
+              >
                 <Icon className="w-5 h-5" />
               </div>
-              <div>
-                <div className={`text-2xl font-bold ${c.numColor}`}>{c.value}</div>
-                <div className="text-xs font-medium text-zinc-600 mt-0.5">{c.label}</div>
+              <div className="min-w-0">
+                <div className={`text-xl sm:text-2xl font-extrabold leading-none ${c.numColor}`}>
+                  {c.value}
+                </div>
+                <div className="text-[11px] font-semibold text-slate-600 mt-1 truncate">
+                  {c.label}
+                </div>
               </div>
             </Link>
           );

@@ -46,15 +46,21 @@ export default async function AccountWishlistPage() {
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
           {rawBooks.map((raw) => {
             const card = mapBookToCard(raw);
             const eds = (raw.editions as Array<{ id: string; is_sellable: boolean; status: string }>) ?? [];
             const firstSellable = eds.find((e) => e.is_sellable && e.status === "published")?.id ?? null;
             return (
-              <div key={card.id} className="space-y-2">
-                <BookCard book={card} hideActions />
-                <WishlistCardActions bookId={card.id} firstSellableEditionId={firstSellable} />
+              <div key={card.id} className="flex flex-col justify-between gap-2 h-full">
+                <div className="flex-1">
+                  <BookCard book={card} hideActions />
+                </div>
+                <WishlistCardActions
+                  bookId={card.id}
+                  slug={card.slug}
+                  firstSellableEditionId={firstSellable}
+                />
               </div>
             );
           })}

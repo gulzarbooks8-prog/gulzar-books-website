@@ -7,12 +7,14 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  Heart,
   Minus,
   Plus,
   ShieldCheck,
   ShoppingBag,
   Sparkles,
   Store,
+  Tag,
   Trash2,
   Truck,
 } from "lucide-react";
@@ -98,23 +100,24 @@ export default function CartPage() {
   const currency = items[0]?.editions?.currency ?? "PKR";
 
   return (
-    <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-10 space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+    <div className="w-full max-w-[1600px] mx-auto px-3.5 sm:px-8 lg:px-12 pt-4 pb-36 md:py-10 space-y-5 sm:space-y-6">
+      <div className="flex items-center justify-between gap-3">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0A66A6]">
+          <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#0A66A6]">
             <Sparkles className="w-3.5 h-3.5" />
             Gulzar Books Bag
           </span>
-          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#141414] mt-0.5">
+          <h1 className="font-serif text-2xl sm:text-4xl font-bold text-[#141414] mt-0.5">
             Shopping Cart
           </h1>
         </div>
         <Link
           href="/books"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A66A6] hover:underline self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-3 py-1.5 text-xs font-bold text-[#0A66A6] hover:bg-sky-100 transition shrink-0"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          Continue Browsing Books
+          <span className="hidden sm:inline">Continue Browsing Books</span>
+          <span className="sm:hidden">Catalog</span>
         </Link>
       </div>
 
@@ -128,21 +131,49 @@ export default function CartPage() {
           <div className="lg:col-span-4 clay-surface p-6 h-60 animate-pulse bg-slate-100/70" />
         </div>
       ) : items.length === 0 ? (
-        <div className="clay-surface p-14 text-center space-y-4">
-          <div className="w-14 h-14 rounded-2xl bg-sky-50 text-[#0A66A6] flex items-center justify-center mx-auto">
-            <ShoppingBag className="w-7 h-7" />
+        <div className="relative overflow-hidden rounded-3xl bg-white p-8 sm:p-14 text-center shadow-[0_12px_36px_rgba(15,23,42,0.06)] space-y-5">
+          <div className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-56 h-56 rounded-full bg-[#0095D9]/10 blur-3xl" />
+          <div className="relative w-16 h-16 rounded-[20px] bg-gradient-to-br from-[#00AEEF] via-[#0A66A6] to-[#D91B5C] text-white flex items-center justify-center mx-auto shadow-[0_10px_24px_rgba(10,102,166,0.28)]">
+            <ShoppingBag className="w-8 h-8" strokeWidth={2} />
           </div>
-          <h2 className="font-serif text-2xl font-semibold text-zinc-900">Your cart is empty</h2>
-          <p className="text-sm text-zinc-500 max-w-md mx-auto">
-            Discover print books, eBooks, and library editions across our catalog.
-          </p>
-          <Link
-            href="/books"
-            className="inline-flex items-center gap-2 px-6 py-3 clay-btn-primary text-sm font-semibold"
-          >
-            Browse Books
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+          <div className="space-y-1.5">
+            <h2 className="font-serif text-2xl font-bold text-[#141414]">Your bag is empty</h2>
+            <p className="text-xs sm:text-sm text-slate-500 max-w-sm mx-auto leading-relaxed">
+              Discover print editions, instant eBooks, and library titles across our catalog.
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
+            <Link
+              href="/books"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 clay-btn-primary text-sm font-bold"
+            >
+              Browse Books
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+          <div className="flex items-center justify-center gap-2 pt-2">
+            <Link
+              href="/offers"
+              className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-3 py-1.5 text-xs font-bold text-[#D91B5C]"
+            >
+              <Tag className="w-3.5 h-3.5" />
+              Offers
+            </Link>
+            <Link
+              href="/account/wishlist"
+              className="inline-flex items-center gap-1 rounded-full bg-sky-50 px-3 py-1.5 text-xs font-bold text-[#0A66A6]"
+            >
+              <Heart className="w-3.5 h-3.5" />
+              Wishlist
+            </Link>
+            <Link
+              href="/account/library"
+              className="inline-flex items-center gap-1 rounded-full bg-lime-50 px-3 py-1.5 text-xs font-bold text-[#4D7C0F]"
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              eBooks
+            </Link>
+          </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -295,6 +326,25 @@ export default function CartPage() {
                 <span>Verified PDF receipts &amp; instant eBook access</span>
               </div>
             </div>
+          </div>
+
+          {/* Sticky Mobile Floating Checkout Bar */}
+          <div className="md:hidden fixed inset-x-3 bottom-20 z-30 rounded-2xl bg-white/95 backdrop-blur-xl p-3 shadow-[0_12px_32px_rgba(15,23,42,0.14)] border border-slate-200/80 flex items-center justify-between gap-3">
+            <div>
+              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                Subtotal ({totalCount})
+              </div>
+              <div className="text-lg font-extrabold text-[#0A66A6]">
+                {formatMoney(subtotal, currency)}
+              </div>
+            </div>
+            <Link
+              href="/checkout"
+              className="clay-btn-primary inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-bold shrink-0"
+            >
+              Checkout
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       )}

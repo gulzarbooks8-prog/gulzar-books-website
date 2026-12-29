@@ -1,8 +1,9 @@
+import Link from "next/link";
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { formatDateLocal } from "@/lib/format";
 import { RenewLoanButton } from "@/components/LoanActionsClient";
-import { Library, AlertTriangle, CheckCircle2, Clock } from "lucide-react";
+import { Library, AlertTriangle, CheckCircle2, Clock, ArrowRight, CreditCard } from "lucide-react";
 
 export default async function AccountLoansPage() {
   await connection();
@@ -20,38 +21,76 @@ export default async function AccountLoansPage() {
   const returnedCount = (loans ?? []).filter((l) => l.status === "returned").length;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div>
-        <h1 className="font-serif text-3xl font-semibold text-[#141414]">My Library Loans</h1>
-        <p className="text-sm text-zinc-600 mt-0.5">Monitor due dates, renew eligible copies, and review returned books.</p>
+        <span className="text-[10px] font-bold uppercase tracking-wider text-[#65A30D]">
+          Borrowing &amp; Due Dates
+        </span>
+        <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#141414] mt-0.5">
+          My Library Loans
+        </h1>
+        <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+          Monitor due dates, renew eligible copies, and review returned books.
+        </p>
       </div>
 
-      <div className="grid grid-cols-3 gap-4">
-        <div className="clay-card p-4">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0A66A6]">
-            <Clock className="w-4 h-4" /> Active
+      <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
+        <div className="rounded-2xl bg-white p-3 sm:p-4 shadow-[0_6px_18px_rgba(15,23,42,0.05)] border border-slate-100">
+          <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#0A66A6]">
+            <span className="w-6 h-6 rounded-lg bg-gradient-to-br from-[#00AEEF] to-[#0A66A6] text-white flex items-center justify-center shrink-0">
+              <Clock className="w-3.5 h-3.5" />
+            </span>
+            <span>Active</span>
           </div>
-          <div className="text-2xl font-bold text-[#0A66A6] mt-1">{activeCount}</div>
+          <div className="text-xl sm:text-2xl font-extrabold text-[#0A66A6] mt-1.5">{activeCount}</div>
         </div>
-        <div className="clay-card p-4">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#D91B5C]">
-            <AlertTriangle className="w-4 h-4" /> Overdue
+        <div className="rounded-2xl bg-white p-3 sm:p-4 shadow-[0_6px_18px_rgba(15,23,42,0.05)] border border-slate-100">
+          <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#D91B5C]">
+            <span className="w-6 h-6 rounded-lg bg-gradient-to-br from-[#F43F5E] to-[#D91B5C] text-white flex items-center justify-center shrink-0">
+              <AlertTriangle className="w-3.5 h-3.5" />
+            </span>
+            <span>Overdue</span>
           </div>
-          <div className="text-2xl font-bold text-[#D91B5C] mt-1">{overdueCount}</div>
+          <div className="text-xl sm:text-2xl font-extrabold text-[#D91B5C] mt-1.5">{overdueCount}</div>
         </div>
-        <div className="clay-card p-4">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#65A30D]">
-            <CheckCircle2 className="w-4 h-4" /> Returned
+        <div className="rounded-2xl bg-white p-3 sm:p-4 shadow-[0_6px_18px_rgba(15,23,42,0.05)] border border-slate-100">
+          <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#4D7C0F]">
+            <span className="w-6 h-6 rounded-lg bg-gradient-to-br from-[#84CC16] to-[#4D7C0F] text-white flex items-center justify-center shrink-0">
+              <CheckCircle2 className="w-3.5 h-3.5" />
+            </span>
+            <span>Returned</span>
           </div>
-          <div className="text-2xl font-bold text-[#65A30D] mt-1">{returnedCount}</div>
+          <div className="text-xl sm:text-2xl font-extrabold text-[#4D7C0F] mt-1.5">{returnedCount}</div>
         </div>
       </div>
 
       {(loans ?? []).length === 0 ? (
-        <div className="clay-surface p-12 text-center space-y-2">
-          <Library className="w-10 h-10 text-[#65A30D] mx-auto" />
-          <h2 className="font-serif text-xl font-semibold">No library loans yet</h2>
-          <p className="text-sm text-zinc-500">Checked-out physical copies will appear here with due dates and renewal options.</p>
+        <div className="relative overflow-hidden rounded-3xl bg-white p-8 sm:p-12 text-center shadow-[0_10px_30px_rgba(15,23,42,0.06)] border border-slate-100 space-y-4">
+          <div className="w-14 h-14 rounded-[18px] bg-gradient-to-br from-[#84CC16] to-[#4D7C0F] text-white flex items-center justify-center mx-auto shadow-[0_8px_20px_rgba(77,124,15,0.28)]">
+            <Library className="w-7 h-7" />
+          </div>
+          <div className="space-y-1">
+            <h2 className="font-serif text-xl font-bold text-[#141414]">No library loans yet</h2>
+            <p className="text-xs sm:text-sm text-slate-500 max-w-sm mx-auto">
+              Checked-out physical copies will appear here with due dates and one-tap renewal options.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+            <Link
+              href="/books?format=lending_copy"
+              className="clay-btn-primary inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-bold"
+            >
+              Browse Lending Books
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+            <Link
+              href="/account/card"
+              className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-4 py-2.5 text-xs font-bold text-[#0A66A6]"
+            >
+              <CreditCard className="w-3.5 h-3.5" />
+              Library Card
+            </Link>
+          </div>
         </div>
       ) : (
         <div className="space-y-3">

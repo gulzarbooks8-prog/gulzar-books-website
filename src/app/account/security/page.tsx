@@ -95,32 +95,32 @@ export default function AccountSecurityPage() {
       </div>
 
       {/* Security Overview Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="clay-card p-4 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-lime-50 text-[#65A30D] flex items-center justify-center">
-            <CheckCircle2 className="w-5 h-5" />
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4">
+        <div className="rounded-2xl bg-white p-3 sm:p-4 shadow-[0_6px_18px_rgba(15,23,42,0.05)] border border-slate-100 flex items-center gap-3">
+          <div className="w-9 h-9 rounded-xl bg-lime-50 text-[#65A30D] flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-4.5 h-4.5" />
           </div>
-          <div>
-            <div className="text-xs text-zinc-500">Email Protection</div>
-            <div className="text-sm font-semibold text-[#141414]">Verified Account</div>
-          </div>
-        </div>
-        <div className="clay-card p-4 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-sky-50 text-[#0A66A6] flex items-center justify-center">
-            <Lock className="w-5 h-5" />
-          </div>
-          <div>
-            <div className="text-xs text-zinc-500">Session Scope</div>
-            <div className="text-sm font-semibold text-[#141414]">Isolated Reader Auth</div>
+          <div className="min-w-0">
+            <div className="text-[11px] text-slate-500">Email Protection</div>
+            <div className="text-xs sm:text-sm font-bold text-[#141414]">Verified Account</div>
           </div>
         </div>
-        <div className="clay-card p-4 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-rose-50 text-[#D91B5C] flex items-center justify-center">
-            <Smartphone className="w-5 h-5" />
+        <div className="rounded-2xl bg-white p-3 sm:p-4 shadow-[0_6px_18px_rgba(15,23,42,0.05)] border border-slate-100 flex items-center gap-3">
+          <div className="w-9 h-9 rounded-xl bg-sky-50 text-[#0A66A6] flex items-center justify-center shrink-0">
+            <Lock className="w-4.5 h-4.5" />
           </div>
-          <div>
-            <div className="text-xs text-zinc-500">Signed In As</div>
-            <div className="text-sm font-semibold text-[#141414] truncate max-w-[180px]">{email || "—"}</div>
+          <div className="min-w-0">
+            <div className="text-[11px] text-slate-500">Session Scope</div>
+            <div className="text-xs sm:text-sm font-bold text-[#141414]">Isolated Reader Auth</div>
+          </div>
+        </div>
+        <div className="rounded-2xl bg-white p-3 sm:p-4 shadow-[0_6px_18px_rgba(15,23,42,0.05)] border border-slate-100 flex items-center gap-3">
+          <div className="w-9 h-9 rounded-xl bg-rose-50 text-[#D91B5C] flex items-center justify-center shrink-0">
+            <Smartphone className="w-4.5 h-4.5" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-[11px] text-slate-500">Signed In As</div>
+            <div className="text-xs sm:text-sm font-bold text-[#141414] truncate">{email || "—"}</div>
           </div>
         </div>
       </div>
