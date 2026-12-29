@@ -95,3 +95,11 @@ body {
     inset 2px 2px 6px rgba(148, 163, 184, 0.15),
     inset -2px -2px 6px rgba(255, 255, 255, 0.95);
 }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

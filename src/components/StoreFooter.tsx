@@ -3,7 +3,7 @@ import { ShieldCheck, BookOpen, Library, Truck } from "lucide-react";
 
 export function StoreFooter() {
   return (
-    <footer className="bg-white border-t border-zinc-200 mt-16">
+    <footer className="hidden md:block bg-white border-t border-zinc-200 mt-16">
       <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-12 space-y-10">
         {/* Trust Bar */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pb-8 border-b border-zinc-100">

@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { BookCard } from "@/components/BookCard";
 import { LiveSearchBar } from "@/components/LiveSearchBar";
+import { MobileHomeApp } from "@/components/MobileHomeApp";
 import { mapBookToCard } from "@/lib/catalog";
 import { formatDateLocal } from "@/lib/format";
 import { getPublicMediaUrl } from "@/lib/r2";
@@ -79,10 +80,44 @@ async function HomeContent() {
     .map((b) => mapBookToCard(b as unknown as Record<string, unknown>));
   const newArrivals = allCards.slice(0, 8);
   const heroShowcase = (featured.length > 0 ? featured : allCards).slice(0, 3);
+  const mobileCategories = (categories ?? []).map((c) => ({
+    id: c.id,
+    name: c.name,
+    slug: c.slug,
+    count: ((c.book_categories as unknown as Array<{ book_id: string }>) ?? []).length,
+  }));
 
   return (
-    <div className="bg-white">
-      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 pt-6 pb-14 space-y-16">
+    <>
+      <MobileHomeApp
+        categories={mobileCategories}
+        allCards={allCards}
+        featured={featured}
+        staffPicks={staffPicks}
+        newArrivals={newArrivals}
+        heroShowcase={heroShowcase}
+        posts={(posts ?? []).map((p) => ({
+          id: p.id,
+          title: p.title,
+          slug: p.slug,
+          excerpt: p.excerpt ?? null,
+        }))}
+        events={(events ?? []).map((ev) => ({
+          id: ev.id,
+          title: ev.title,
+          slug: ev.slug,
+          venue: ev.venue ?? null,
+          starts_at: ev.starts_at,
+          timezone: ev.timezone,
+        }))}
+        promos={(promos ?? []).map((pr) => ({
+          id: pr.id,
+          name: pr.name,
+          description: pr.description ?? null,
+        }))}
+      />
+      <div className="hidden md:block bg-white">
+        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 pt-6 pb-14 space-y-16">
         {/* 1. Flagship Claymorphism Hero */}
         <section className="relative overflow-hidden clay-surface p-6 sm:p-10 lg:p-14">
           {/* Soft ambient logo glows on pure white */}
@@ -420,8 +455,9 @@ async function HomeContent() {
             )}
           </section>
         )}
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 

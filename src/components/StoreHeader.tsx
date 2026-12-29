@@ -75,18 +75,18 @@ export function StoreHeader() {
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-zinc-200/80">
       <div className="h-1 w-full bg-gradient-to-r from-[#FBB03B] via-[#7AC143] via-[#00AEEF] via-[#D91B5C] to-[#F15A24]" />
-      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 h-18 flex items-center justify-between gap-4">
-        <Link href="/" className="shrink-0 flex items-center gap-3">
+      <div className="w-full max-w-[1600px] mx-auto px-3.5 sm:px-8 lg:px-12 h-14 md:h-18 flex items-center justify-between gap-3 md:gap-4">
+        <Link href="/" className="shrink-0 flex items-center gap-2 md:gap-3">
           <img
             src="/gulzar-mark.png"
             alt="Gulzar Books"
-            className="h-10 w-auto mix-blend-multiply"
+            className="h-8 md:h-10 w-auto mix-blend-multiply"
           />
           <div className="leading-none">
-            <div className="font-serif text-2xl font-semibold tracking-tight text-[#141414]">
+            <div className="font-serif text-lg md:text-2xl font-semibold tracking-tight text-[#141414]">
               Gulzar
             </div>
-            <div className="text-[9px] font-semibold tracking-[0.28em] text-[#0A66A6] uppercase text-center mt-0.5">
+            <div className="text-[8px] md:text-[9px] font-semibold tracking-[0.28em] text-[#0A66A6] uppercase text-center mt-0.5">
               BOOKS
             </div>
           </div>
