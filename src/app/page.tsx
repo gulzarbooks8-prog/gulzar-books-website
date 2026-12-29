@@ -80,12 +80,20 @@ async function HomeContent() {
     .map((b) => mapBookToCard(b as unknown as Record<string, unknown>));
   const newArrivals = allCards.slice(0, 8);
   const heroShowcase = (featured.length > 0 ? featured : allCards).slice(0, 3);
-  const mobileCategories = (categories ?? []).map((c) => ({
-    id: c.id,
-    name: c.name,
-    slug: c.slug,
-    count: ((c.book_categories as unknown as Array<{ book_id: string }>) ?? []).length,
-  }));
+  const cardById = new Map(allCards.map((c) => [c.id, c]));
+  const mobileCategories = (categories ?? []).map((c) => {
+    const bookLinks = (c.book_categories as unknown as Array<{ book_id: string }>) ?? [];
+    const catBooks = bookLinks
+      .map((bl) => cardById.get(bl.book_id))
+      .filter((b): b is NonNullable<typeof b> => Boolean(b));
+    return {
+      id: c.id,
+      name: c.name,
+      slug: c.slug,
+      count: bookLinks.length,
+      books: catBooks,
+    };
+  });
 
   return (
     <>
